@@ -11,5 +11,6 @@ POSTGRES_PORT=5432
 POSTGRES_DB=fastapi_starter
 
 # Security settings
-SECRET_KEY=your-very-secret-and-long-key-that-is-hard-to-guess-at-least-32-characters
+# REQUIRED — generate with: python -c "import secrets; print(secrets.token_urlsafe(32))"
+SECRET_KEY=
 ACCESS_TOKEN_EXPIRE_MINUTES=43200  # 30 days in minutes

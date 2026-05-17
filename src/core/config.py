@@ -24,6 +24,6 @@ POSTGRES_DB: str = config("POSTGRES_DB", default="fastapi_starter")
 DATABASE_DSN = f"postgresql+asyncpg://{POSTGRES_USER}:{POSTGRES_PASSWORD}@{POSTGRES_SERVER}:{POSTGRES_PORT}/{POSTGRES_DB}"
 
 # Security settings
-SECRET_KEY: str = config("SECRET_KEY", default="your-very-secret-and-long-key-that-is-hard-to-guess-at-least-32-characters")
+SECRET_KEY: str = config("SECRET_KEY")  # REQUIRED — app will fail to start if not set
 ACCESS_TOKEN_EXPIRE_MINUTES: int = config("ACCESS_TOKEN_EXPIRE_MINUTES", cast=int, default=60 * 24 * 30)  # 30 days
 ALGORITHM: str = "HS256"

@@ -3,7 +3,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from uuid import UUID
 
 from src.db.postgres import get_session
-from src.schemas.user import UserCreate, UserUpdate, Token, UserBase
+from src.schemas.user import UserCreate, UserUpdate, UserLogin, Token, UserBase
 from src.services.user import get_user_service, UserService
 from src.api.dependencies import get_current_active_user
 from src.models.user import User
@@ -16,16 +16,16 @@ def get_router():
         "/auth/login",
         response_model=Token,
         status_code=status.HTTP_200_OK,
-        summary="Login with Email",
-        description="Authenticate existing user with email."
+        summary="Login with Email and Password",
+        description="Authenticate existing user with email and password."
     )
     async def login(
-        email: str,
+        login_data: UserLogin,
         db: AsyncSession = Depends(get_session),
         user_service: UserService = Depends(get_user_service)
     ):
-        """Login existing user with email"""
-        token = await user_service.authenticate_user(email, db)
+        """Login with email and password"""
+        token = await user_service.authenticate_user(login_data, db)
         return token
 
     @router.post(
